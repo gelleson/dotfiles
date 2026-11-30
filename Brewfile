@@ -37,6 +37,9 @@ brew "unison"
 # service: `brew services start ollama`. Models live in ~/.ollama (untracked).
 brew "ollama"
 
+# Graphviz dot renderer for computing graphs. Absent from the mise registry.
+brew "graphviz"
+
 # --- casks ------------------------------------------------------------------
 # These are the reason Homebrew is here at all. Both were previously manual
 # .dmg installs that a rebuild silently skipped, documented in the README as
