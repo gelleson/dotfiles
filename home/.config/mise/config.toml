@@ -172,6 +172,9 @@ pnpm = "latest"
 # trust/proxy steps a rebuilt machine needs.
 portless = "latest"
 
+# --- diagrams -----------------------------------------------------------------
+d2 = "0.10.1"
+
 # --- document conversion ------------------------------------------------------
 # anydoc (firecrawl) — docx/pptx/xlsx/pdf -> GitHub-Flavored Markdown. Rust core
 # shipped as a native binary through npm, so the npm backend rather than
