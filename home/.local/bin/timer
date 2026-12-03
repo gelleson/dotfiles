@@ -1,0 +1,14 @@
+#!/bin/sh
+# Countdown popup (timer help, timer --skill). Source and build live in
+# interview/system: tools/timer.swift. This wrapper builds it on first use.
+repo="$HOME/codes/namespaces/interview/system"
+bin="$repo/.timer/timer"
+if [ ! -x "$bin" ]; then
+  [ -f "$repo/tools/timer.swift" ] || { echo "timer: no source in $repo" >&2; exit 1; }
+  mise -C "$repo" run -q build:timer >&2 || exit 1
+fi
+# In Rex, return to the pane that started the timer. Set it empty to disable.
+if [ -n "$REX_BLOCK" ] && [ -z "${TIMER_ON_DONE+set}" ]; then
+  export TIMER_ON_DONE='rex block focus "$REX_BLOCK"; open -b com.superlogical.rex'
+fi
+exec "$bin" "$@"
