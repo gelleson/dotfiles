@@ -49,6 +49,11 @@ the next machine.
 Secrets never go in the repo. They belong in `~/.zshrc.local` (untracked) or the
 login keychain.
 
+## Toolchains
+
+Read `~/.config/agent-instructions/toolchains.md` when choosing or installing a
+runtime, using the Freedom desktop, or setting up agent skills.
+
 ## Project secrets: Infisical CLI
 
 For secrets in any project, use the **Infisical CLI** (`infisical`, from mise).
