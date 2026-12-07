@@ -81,6 +81,9 @@ cask "google-chrome"
 # Pro sharpen filter was tried and looked worse. Settings live in the app's own
 # prefs, so a fresh machine needs:
 #   betterdisplaycli set --name="Mi Monitor" --contrast=0 --hdr=off
+# The 1440p AOC Q27B35S3 runs 2560x1440 HiDPI at 120Hz (5K supersampled), so
+# text stays smooth with font smoothing off, matching the Mi:
+#   betterdisplaycli set --name=Q27B35S3 --displayModeNumber=113
 cask "betterdisplay"
 
 # Zed editor. Not in mise's registry. The cask also links the `zed` CLI into
@@ -99,3 +102,9 @@ cask "godot"
 # formula, which has no bottles and compiles via rust+llvm.
 tap "omnigent-ai/tap"
 cask "omnigent-ai/tap/omnigent-desktop", trusted: true
+
+# Network scanner. Not in mise's registry.
+brew "nmap"
+
+# adb / fastboot. Not in mise's registry (android-sdk there is the full SDK).
+cask "android-platform-tools"
