@@ -15,6 +15,9 @@ outer = 8
 # Spaceman does not support per-display gaps yet (anomalyco/spaceman#359).
 top = 40
 
+[labs]
+focus_border = true
+
 # --- Exclusions -------------------------------------------------------------
 # Rules run in order; first match wins.
 [[rules]]
