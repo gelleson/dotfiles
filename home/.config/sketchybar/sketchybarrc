@@ -2,9 +2,9 @@
 # SketchyBar styled after whichever NuPhy is connected. Every item is a
 # keycap; a hard shadow below it is the skirt. plugins/keyboard.sh picks the
 # palette and reloads the bar when the keyboard changes.
-# Started by ~/Library/LaunchAgents/local.sketchybar.plist; HyprMac's status
-# hook (monitor-config.json) fires hyprmac_change on every change. Reference:
-# https://felixkratz.github.io/SketchyBar/config/bar
+# Started by ~/Library/LaunchAgents/local.sketchybar.plist; plugins/spaceman.sh
+# reads Spaceman's status and workspace-state.json to update esc + space.1..10.
+# Reference: https://felixkratz.github.io/SketchyBar/config/bar
 
 PLUGINS="$CONFIG_DIR/plugins"
 FONT="BigBlueTerm437 Nerd Font"   # 8-bit pixel face, from `mise run fonts`
@@ -70,24 +70,22 @@ sketchybar --default \
   background.shadow.drawing=on background.shadow.angle=90 \
   background.shadow.distance=3 background.shadow.color=$KEY_SKIRT
 
-# Esc doubles as the HyprMac pause light: held down and reading "pause" while
-# tiling is paused (plugins/mode.sh).
-sketchybar --add event hyprmac_change
+# Esc doubles as the Spaceman pause light: held down and reading "pause" while
+# tiling is paused. plugins/spaceman.sh updates esc and space.1..10 in one batch.
+sketchybar --add event spaceman_change
 sketchybar --add item esc left \
-  --subscribe esc hyprmac_change \
-  --set esc icon= label=esc icon.color=$ESC_LEGEND label.color=$ESC_LEGEND \
+  --subscribe esc spaceman_change front_app_switched space_change display_change system_woke \
+  --set esc update_freq=1 icon= label=esc icon.color=$ESC_LEGEND label.color=$ESC_LEGEND \
     background.color=$ESC background.shadow.color=$ESC_SKIRT \
-    script="$PLUGINS/mode.sh $ESC $ESC_SKIRT $ESC_LEGEND $KNOB $KNOB_LEGEND"
+    script="$PLUGINS/spaceman.sh $KEY $PRESSED $ESC $ESC_SKIRT $ESC_LEGEND $KNOB $KNOB_LEGEND"
 
-# Number row: a key per occupied HyprMac workspace, the focused one pressed,
+# Number row: a key per occupied Spaceman workspace, the active one pressed,
 # wide enough for the number and its app glyphs.
 for sid in 1 2 3 4 5 6 7 8 9 10; do
   sketchybar --add item space.$sid left \
-    --subscribe space.$sid hyprmac_change front_app_switched \
-    --set space.$sid icon.drawing=off label=$sid \
+    --set space.$sid drawing=off icon.drawing=off label=$sid \
       label.align=center label.padding_left=7 label.padding_right=7 \
-      click_script="open -g 'hyprmac://focus?workspace=$sid'" \
-      script="$PLUGINS/hyprmac.sh $sid $KEY $PRESSED"
+      click_script="spaceman ctl switch $sid >/dev/null 2>&1 && sleep 0.08 && sketchybar --trigger spaceman_change"
 done
 
 # Spacebar. Left rather than center: the notch would swallow a centered item.

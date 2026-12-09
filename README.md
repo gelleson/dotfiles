@@ -297,29 +297,32 @@ one `open -a OrbStack` after a rebuild to install its privileged helper.
 `orbstack` docker context on launch, so they find it with no `DOCKER_HOST` and
 no shell config.
 
-**HyprMac** is the tiling window manager. Its config lives in
-`home/Library/Application Support/HyprMac/`: Caps Lock is the Hypr key, arrows focus (Shift moves the window), the same app homes
-(workspace 2 on the external screen), floats and Caps-letter app launchers.
-Hypr+P pauses tiling. Hypr+K shows every binding. Its status hook
-(`monitor-config.json`) triggers SketchyBar's `hyprmac_change`, and the bar
-reads `state.json`; SketchyBar itself starts from
-`home/Library/LaunchAgents/local.sketchybar.plist`.
-
-App homes are `windowRules` (bundle id → workspace) in `config.json`, and
-`floatingRules` float settings and utility windows. A fresh machine needs one
-**Accessibility** grant and Settings → General → Launch at login.
+**Spaceman** (`anomalyco/tap/spaceman`, from Anomaly) is the tiling window
+manager. Its config lives in `home/Library/Application Support/Spaceman/config.toml`
+(Spaceman resolves symlinks when saving from Settings or the CLI, so edits land
+in this repo directly): Dwindle tiling, Spaceman's default shortcuts
+(`Option+1–0` switch, `Option+Shift+1–0` move, `Option+hjkl` focus,
+`Option+Shift+hjkl` move/nest, `Option+Shift+F` fullscreen layout,
+`Option+Shift+Space` float, `Option+/` flip axis), app homes (`[[rules]]` with
+`action = "route"`, `windows = "all"`), pinned Sunsama Focus Bar, and floating
+utilities. A fresh machine needs Accessibility (`Device Control and Data Access`
+on macOS 27) and Launch at Login.
 
 **SketchyBar** (from `felixkratz/formulae`) replaces the menu bar, styled after
 the NuPhy Kick75: a black case, white keycaps with a hard-shadow skirt, a pixel
 font, and LEGO accents: green `esc`, a number-row key per occupied workspace
-(the focused one pressed down, click to switch), a yellow spacebar with the
-front app, a red volume knob, battery, a grey CPU/memory key, a blue Enter
-key for the clock, and Melbourne time on a navy key with the Southern Cross.
-HyprMac's status hook fires `hyprmac_change` on every workspace, window or
-focus change, so empty workspaces drop out of the row. The macOS menu bar has to
-auto-hide; `bootstrap.sh` sets that. The notch display reserves the bar's 32pt
-strip itself, so only other monitors get the extra top gap. Nothing sits in the
-center, where the notch would hide it. `sketchybar --reload` applies edits.
+(the active one pressed down, click to switch via `spaceman ctl switch`), a
+yellow spacebar with the front app, a red volume knob, battery, a grey
+CPU/memory key, a blue Enter key for the clock, and Melbourne time on a navy key
+with the Southern Cross. SketchyBar starts from
+`home/Library/LaunchAgents/local.sketchybar.plist`, and `plugins/spaceman.sh`
+reads `spaceman ctl status` and `workspace-state.json` (on `front_app_switched`,
+workspace clicks, and a 1s cached poll) to update `esc` (`pause` when Spaceman
+is paused or stopped) and `space.1`–`10` in one batch. The macOS menu bar has to
+auto-hide; `bootstrap.sh` sets that. Spaceman reserves `gaps.top = 40` (32pt bar
++ 8pt outer gap) globally while per-display gaps remain upstream-pending.
+Nothing sits in the center, where the notch would hide it. `sketchybar --reload`
+applies edits.
 
 The palette follows the connected keyboard: `plugins/keyboard.sh` checks
 `hidutil list` (connected devices only, Bluetooth included) every 10s and

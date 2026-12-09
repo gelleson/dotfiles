@@ -49,10 +49,13 @@ brew "graphviz"
 # still needs one `open -a OrbStack` after bundling. Paid for commercial use.
 cask "orbstack"
 
-# HyprMac: dwindle tiling window manager. Config is JSON under home/Library/Application
-# Support/HyprMac/; HyprMac writes through the symlinks. Needs an Accessibility
-# grant and Settings > General > Launch at login on a fresh install.
-cask "hyprmac"
+# Spaceman by Anomaly: native macOS tiling window manager built around stable
+# logical windows. Config: home/Library/Application Support/Spaceman/config.toml
+# (Spaceman follows symlinks when saving from Settings or CLI). Needs an
+# Accessibility grant and Launch at Login on a fresh install. Use the
+# anomalyco/tap cask — bare `spaceman` is an unrelated menu-bar Spaces app.
+tap "anomalyco/tap"
+cask "anomalyco/tap/spaceman", trusted: true
 
 # Status bar that replaces the macOS menu bar, styled after the NuPhy Kick75.
 # Config: home/.config/sketchybar/. Started by a repo LaunchAgent

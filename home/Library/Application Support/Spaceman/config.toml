@@ -1,0 +1,231 @@
+# Spaceman configuration — symlinked to ~/Library/Application Support/Spaceman/config.toml
+# by `mise run link`. Spaceman resolves symlinks when saving from Settings or CLI,
+# so edits land in this repo directly. Validate with:
+#   spaceman config-check "$HOME/Library/Application Support/Spaceman/config.toml"
+version = 1
+
+[settings]
+layout = "dwindle"
+mouse_follows_focus = "display"
+
+[settings.gaps]
+inner = 8
+outer = 8
+# Reserve 32pt for SketchyBar + 8pt outer padding.
+# Spaceman does not support per-display gaps yet (anomalyco/spaceman#359).
+top = 40
+
+# --- Exclusions -------------------------------------------------------------
+# Rules run in order; first match wins.
+[[rules]]
+bundle_id = "com.apple.systempreferences"
+action = "ignore"
+
+[[rules]]
+bundle_id = "com.apple.FaceTime"
+action = "ignore"
+
+# --- Title-specific & floating rules ----------------------------------------
+# Placed before bundle-level route rules so first-match picks these up.
+[[rules]]
+bundle_id = "com.openai.codex"
+title = "Settings"
+action = "float"
+
+# Keep Sunsama's Focus Bar visible across every workspace.
+[[rules]]
+bundle_id = "com.sunsama.native-app"
+title_contains = "Focus Bar"
+action = "pin"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+title_contains = " Info"
+action = "float"
+
+[[rules]]
+bundle_id = "org.keepassxc.keepassxc"
+action = "float"
+
+[[rules]]
+bundle_id = "ch.protonvpn.mac"
+action = "float"
+
+[[rules]]
+bundle_id = "io.tailscale.ipn.macsys"
+action = "float"
+
+[[rules]]
+bundle_id = "pro.betterdisplay.BetterDisplay"
+action = "float"
+
+[[rules]]
+bundle_id = "com.logi.optionsplus"
+action = "float"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "tile"
+
+# --- Workspace 1: web -------------------------------------------------------
+[[rules]]
+bundle_id = "com.apple.Safari"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "company.thebrowser.Browser"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "company.thebrowser.dia"
+action = "route"
+workspace = 1
+windows = "all"
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "route"
+workspace = 1
+windows = "all"
+
+# --- Workspace 2: code ------------------------------------------------------
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "dev.warp.Warp-Stable"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "dev.herdr.app"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "dev.kdrag0n.MacVirt"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "ai.omnigent.desktop"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "dev.zed.Zed"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = 2
+windows = "all"
+
+[[rules]]
+bundle_id = "com.t3tools.t3code"
+action = "route"
+workspace = 2
+windows = "all"
+
+# --- Workspace 3: plan ------------------------------------------------------
+# Note: Spaceman's example config recommends `ignore` for Granola if it fights
+# off-screen parking; routing here matches the previous setup.
+[[rules]]
+bundle_id = "com.granola.app"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.iCal"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "md.obsidian"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.sunsama.native-app"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.linear"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.Notes"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.reminders"
+action = "route"
+workspace = 3
+windows = "all"
+
+[[rules]]
+bundle_id = "kim.yihwan.skills-timer"
+action = "route"
+workspace = 3
+windows = "all"
+
+# --- Workspace 4: media -----------------------------------------------------
+[[rules]]
+bundle_id = "com.apple.Music"
+action = "route"
+workspace = 4
+windows = "all"
+
+[[rules]]
+bundle_id = "com.apple.TV"
+action = "route"
+workspace = 4
+windows = "all"
+
+# --- Workspace 5: games -----------------------------------------------------
+[[rules]]
+bundle_id = "com.valvesoftware.steam.helper"
+action = "route"
+workspace = 5
+windows = "all"
+
+[[rules]]
+bundle_id = "games.mapc.app"
+action = "route"
+workspace = 5
+windows = "all"
+
+[[rules]]
+bundle_id = "com.blobfishgames"
+action = "route"
+workspace = 5
+windows = "all"
+
+[[rules]]
+bundle_id = "com.cdprojektred.cyberpunk.steam"
+action = "route"
+workspace = 5
+windows = "all"
