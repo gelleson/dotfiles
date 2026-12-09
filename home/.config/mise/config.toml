@@ -55,6 +55,8 @@ erlang = "latest" # required by gleam
 "github:composer/composer" = "latest"
 just = "latest"
 helm = "latest"
+# Lean 4 theorem prover and Lake build tool from the official release.
+"github:leanprover/lean4" = { version = "4.36.0", strip_components = 1, bin_path = "bin" }
 
 # Not covered: pack.nix — Nix can't be managed by mise; install it separately
 # if you want nil/nixd. pack.angular, .yaml, .toml, .json, .sql, .markdown and
