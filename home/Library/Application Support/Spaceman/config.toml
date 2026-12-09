@@ -63,10 +63,6 @@ action = "float"
 bundle_id = "com.logi.optionsplus"
 action = "float"
 
-[[rules]]
-bundle_id = "com.superlogical.rex"
-action = "tile"
-
 # --- Workspace 1: web -------------------------------------------------------
 [[rules]]
 bundle_id = "com.apple.Safari"
@@ -93,6 +89,12 @@ workspace = 1
 windows = "all"
 
 # --- Workspace 2: code ------------------------------------------------------
+# Main (first) Rex window routes here; secondary windows stay on the active workspace.
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = 2
+
 [[rules]]
 bundle_id = "com.mitchellh.ghostty"
 action = "route"
