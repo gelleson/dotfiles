@@ -1,5 +1,6 @@
 {
   "defaultProvider": "openscale",
   "defaultModel": "deepseek/deepseek-v4.1-flash",
-  "theme": "dark"
+  "theme": "dark",
+  "lastChangelogVersion": "1.8.0"
 }
