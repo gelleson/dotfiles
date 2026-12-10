@@ -62,7 +62,8 @@ if command -v codex >/dev/null 2>&1 && command -v gum >/dev/null 2>&1; then
 fi
 
 
-# Pi on openscale.so (key: $OPENSCALE_API_KEY in ~/.zshrc.local).
+# Pi on openscale.so: its own profile (settings, models, sessions) under
+# ~/.pi/openscale/agent, key from $OPENSCALE_API_KEY in ~/.zshrc.local.
 if command -v pi >/dev/null 2>&1; then
-  alias po='pi --provider openscale --model deepseek/deepseek-v4.1-flash'
+  alias psi='pi --agent-dir ~/.pi/openscale/agent'
 fi
