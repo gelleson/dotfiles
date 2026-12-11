@@ -80,6 +80,9 @@ helm = "latest"
 # runs on uv below, not the python above.
 "pipx:httpie" = "latest"
 
+# NEAR CLI for token and account queries over RPC, from upstream release archives.
+"github:near/near-cli-rs" = { version = "latest", matching_regex = '^near-cli-rs-.*\.tar\.gz$' }
+
 # Omnigent: meta-harness over Claude Code / Codex / Pi (omnigent-ai/omnigent).
 # Its install_oss.sh is just `uv tool install "omnigent[databricks]"`; this is
 # that minus the Databricks extra. The npm package of the same name is unrelated.
