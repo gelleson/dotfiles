@@ -197,6 +197,12 @@ action = "route"
 workspace = 3
 windows = "all"
 
+[[rules]]
+bundle_id = "app.kezen.desktop"
+action = "route"
+workspace = 3
+windows = "all"
+
 # --- Workspace 4: media -----------------------------------------------------
 [[rules]]
 bundle_id = "com.apple.Music"
