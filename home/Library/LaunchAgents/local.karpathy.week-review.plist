@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Weekly review of the Karpathy course, Monday 03:00. It reads local Claude Code
+  and Antigravity logs, so it has to run on this Mac. If the Mac is asleep,
+  launchd runs it on wake. A login shell provides PATH (mise shims, claude).
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.karpathy.week-review</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/zsh</string>
+		<string>-lc</string>
+		<string>cd ~/codes/namespaces/playground/python/karpathy &amp;&amp; exec claude -p "${REVIEW_PROMPT:-/week-review}" --permission-mode acceptEdits --add-dir /tmp --allowedTools "Bash(git:*)" "Bash(python3:*)" "Bash(uv run:*)" "Bash(jatta:*)" &lt; /dev/null</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>1</integer>
+		<key>Hour</key>
+		<integer>3</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/tmp/karpathy-week-review.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/karpathy-week-review.log</string>
+</dict>
+</plist>
